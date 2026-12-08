@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Churn Prediction System</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Welcome Section */
+
+        .welcome {
+            background: linear-gradient(
+                120deg,
+                #2563eb,
+                #06b6d4
+            );
+
+            color: white;
+            padding: 35px 40px;
+            border-radius: 15px;
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .welcome p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        /* Form Card */
+
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        .card h2 {
+            font-size: 26px;
+            margin-bottom: 24px;
+            color: #14213d;
+        }
+
+        /* Form Layout */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 4px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Information Note */
+
+        .notice {
+            margin-top: 25px;
+            padding: 17px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 9px;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* Prediction Button */
+
+        button {
+            margin-top: 25px;
+            padding: 15px 28px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+/* Dashboard Button */
+.dashboard-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 15px 28px;
+    background: #16a085;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.dashboard-link:hover {
+    background: #117a65;
+    transform: translateY(-2px);
+}
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 650px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Welcome Section -->
+
+        <section class="welcome">
+
+            <h1>Welcome to Customer Analytics</h1>
+
+            <p>
+                This system uses Machine Learning and Deep Learning
+                techniques to predict customer churn, identify
+                high-risk customers and support customer retention.
+            </p>
+
+        </section>
+
+
+        <!-- Customer Information Form -->
+
+        <section class="card">
+
+            <h2>Customer Information</h2>
+
+            <form action="/predict" method="POST">
+
+                <div class="form-grid">
+
+                    <!-- Customer Tenure -->
+
+                    <div class="form-group">
+
+                        <label>Customer Tenure (Months)</label>
+
+                        <input
+                            type="number"
+                            name="tenure"
+                            placeholder="Example: 12"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Monthly Charges -->
+
+                    <div class="form-group">
+
+                        <label>Monthly Charges</label>
+
+                        <input
+                            type="number"
+                            name="MonthlyCharges"
+                            placeholder="Example: 70.50"
+                            min="0"
+                            step="any"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Total Charges -->
+
+                    <div class="form-group">
+
+                        <label>Total Charges</label>
+
+                        <input
+                            type="number"
+                            name="TotalCharges"
+                            placeholder="Example: 850.50"
+                            min="0"
+                            step="any"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Contract Type -->
+
+                    <div class="form-group">
+
+                        <label>Contract Type</label>
+
+                        <select name="Contract" required>
+
+                            <option value="">Select Contract</option>
+
+                            <option value="Month-to-month">
+                                Month-to-month
+                            </option>
+
+                            <option value="One year">
+                                One year
+                            </option>
+
+                            <option value="Two year">
+                                Two year
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Internet Service -->
+
+                    <div class="form-group">
+
+                        <label>Internet Service</label>
+
+                        <select name="InternetService" required>
+
+                            <option value="">Select Service</option>
+
+                            <option value="DSL">DSL</option>
+
+                            <option value="Fiber optic">
+                                Fiber optic
+                            </option>
+
+                            <option value="No">No</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Payment Method -->
+
+                    <div class="form-group">
+
+                        <label>Payment Method</label>
+
+                        <select name="PaymentMethod" required>
+
+                            <option value="">Select Payment</option>
+
+                            <option value="Electronic check">
+                                Electronic check
+                            </option>
+
+                            <option value="Mailed check">
+                                Mailed check
+                            </option>
+
+                            <option value="Bank transfer (automatic)">
+                                Bank transfer (automatic)
+                            </option>
+
+                            <option value="Credit card (automatic)">
+                                Credit card (automatic)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Information Note -->
+
+                <div class="notice">
+
+                    <strong>Note:</strong>
+
+                    Enter the customer's information carefully.
+                    The trained Machine Learning model will analyze
+                    these details and predict whether the customer
+                    is likely to churn or stay.
+
+                </div>
+
+
+                <!-- Prediction Button -->
+
+                <button type="submit">
+                    Predict Churn
+                </button>
+
+            </form>
+
+<!-- Dashboard Button -->
+<div style="text-align: center; margin-top: 20px;">
+    <a href="{{ url_for('dashboard') }}" class="dashboard-link">
+        View Analytics Dashboard
+    </a>
+</div>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer>
+
+            Customer Churn Prediction System |
+            MSc Data Science Project
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
+    

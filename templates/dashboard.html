@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Churn Analytics Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        header {
+            background: linear-gradient(120deg, #2563eb, #06b6d4);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 28px;
+            color: #2563eb;
+        }
+
+        .charts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .chart-card h3 {
+            margin-bottom: 18px;
+        }
+
+        .chart-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 13px 25px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        @media(max-width: 800px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Customer Churn Analytics Dashboard</h1>
+        <p>Data Analysis, Customer Insights and Churn Prediction</p>
+    </header>
+
+    <!-- Summary Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Customers</h3>
+            <h2>{{ total_customers }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Churned Customers</h3>
+            <h2>{{ churned_customers }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Churn Rate</h3>
+            <h2>{{ churn_rate }}%</h2>
+        </div>
+
+        <div class="card">
+            <h3>Model Accuracy</h3>
+            <h2>{{ accuracy }}%</h2>
+        </div>
+
+    </div>
+
+    <!-- Graphs -->
+
+    <div class="charts">
+
+        <div class="chart-card">
+            <h3>1. Customer Churn Distribution</h3>
+            <img src="{{ url_for('static', filename='churn_distribution.png') }}"
+                 alt="Churn Distribution">
+        </div>
+
+        <div class="chart-card">
+            <h3>2. Correlation Heatmap</h3>
+            <img src="{{ url_for('static', filename='correlation_heatmap.png') }}"
+                 alt="Correlation Heatmap">
+        </div>
+
+        <div class="chart-card">
+            <h3>3. Monthly Charges Analysis</h3>
+            <img src="{{ url_for('static', filename='monthly_charges.png') }}"
+                 alt="Monthly Charges">
+        </div>
+
+        <div class="chart-card">
+            <h3>4. Customer Tenure Analysis</h3>
+            <img src="{{ url_for('static', filename='tenure_analysis.png') }}"
+                 alt="Tenure Analysis">
+        </div>
+
+    </div>
+
+    <a href="/" class="back-btn">Back to Home</a>
+
+</div>
+
+</body>
+</html>
